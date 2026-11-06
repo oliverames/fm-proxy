@@ -17,4 +17,7 @@ module.exports = {
   // The longest a chat request may take, retries included. 0 turns it off. A full reply
   // of about 4000 tokens takes about 2 minutes, and a runaway fails at about 88 s.
   UPSTREAM_TIMEOUT_MS: Number(env.FM_UPSTREAM_TIMEOUT_MS ?? 180000),
+  // Local patch (ames): default reasoning effort injected into `pcc` requests that
+  // send none. low | medium | high; empty string leaves the request untouched.
+  REASONING_EFFORT_DEFAULT: env.FM_REASONING_EFFORT_DEFAULT || "",
 };
