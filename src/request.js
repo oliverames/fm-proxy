@@ -2,7 +2,7 @@
 const { fixToolSchema, fixResponseFormatSchema, findCyclicDefs } = require("./schema");
 const { buildToolDispatch, applyToolDispatch } = require("./dispatch");
 const { countPromptTokens } = require("./tokens");
-const { FM_PORT } = require("./config");
+const { FM_PORT, REASONING_EFFORT_DEFAULT } = require("./config");
 
 // Rewrites the parsed body in place. Values the relays need, such as `stop`, are
 // returned and never put back on `parsed`: anything left on it goes upstream.
@@ -23,6 +23,16 @@ function rewriteRequest(body) {
   delete parsed.stop;
   // fm serve 400s on `reasoning_effort` for `system`. `pcc` and provider models use it.
   if (!parsed.model || parsed.model === "system") delete parsed.reasoning_effort;
+  // Default the effort on `pcc` when the client sent none. Explicit client
+  // values always win; other models are never touched. A null or empty
+  // string is the Python SDK's "unset", so it takes the default too, matching
+  // the max_tokens null handling in prepareUpstream. Any other value,
+  // valid or not, passes through untouched.
+  else if (parsed.model === "pcc" && REASONING_EFFORT_DEFAULT &&
+    (parsed.reasoning_effort === undefined || parsed.reasoning_effort === null ||
+     parsed.reasoning_effort === "")) {
+    parsed.reasoning_effort = REASONING_EFFORT_DEFAULT;
+  }
 
   // fm serve ignores `none` and still writes a call, as text with template markers.
   // With no tools offered it answers in prose, and the history may keep its tool turns.
