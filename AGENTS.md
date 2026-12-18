@@ -21,23 +21,6 @@ later. It has no dependencies.
 
 `tools/TEST_PLAN.md` explains the three test layers and how to read a failure.
 
-## Code map
-
-| File | Job |
-|---|---|
-| `fm-proxy.js` | Entry point. Starts the server. |
-| `src/config.js` | Every environment setting, read once. |
-| `src/request.js` | Rewrites the client's request and builds the upstream request. |
-| `src/schema.js` | Rewrites tool and `response_format` schemas into what `fm serve` accepts. |
-| `src/dispatch.js` | Translates a forced `tool_choice` into structured output, and back. |
-| `src/errors.js` | Types `fm serve`'s errors and decides which ones to retry. |
-| `src/server.js` | HTTP server, retry plan, and attempt gate. |
-| `src/relay-stream.js` | Relays a streaming completion. |
-| `src/relay-json.js` | Relays a non-streaming completion. |
-| `src/text.js` | `stop` sequences. |
-| `src/tokens.js` | Token counts for the one case where `fm serve` sends no usage. |
-| `src/http.js` | CORS headers, response heads, and logging. |
-
 ## Rules
 
 - Keep the proxy free of dependencies.

@@ -9,4 +9,5 @@ tools/usage-tap.js
 .firecrawl/
 .fms/
 apple-clone/
-.claude/
+.claude/*
+!.claude/skills/
